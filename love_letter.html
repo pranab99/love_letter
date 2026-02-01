@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Question For You ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Floating hearts background */
+        .hearts {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 20px;
+            opacity: 0;
+            animation: float 6s infinite;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.7;
+            }
+            90% {
+                opacity: 0.7;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 60px 80px;
+            border-radius: 30px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            max-width: 600px;
+            position: relative;
+            z-index: 10;
+            animation: fadeIn 1s ease-out;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 40px 30px;
+                margin: 20px;
+                max-width: 90%;
+            }
+
+            h1 {
+                font-size: 2.2em !important;
+            }
+
+            .message {
+                font-size: 1.1em !important;
+            }
+
+            .question {
+                font-size: 1.3em !important;
+            }
+
+            button {
+                font-size: 1.1em !important;
+                padding: 15px 35px !important;
+            }
+
+            .celebration-content h2 {
+                font-size: 2.5em !important;
+            }
+
+            .celebration-content p {
+                font-size: 1.3em !important;
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3em;
+            color: #764ba2;
+            margin-bottom: 30px;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        .message {
+            font-size: 1.4em;
+            color: #333;
+            margin-bottom: 40px;
+            line-height: 1.6;
+        }
+
+        .question {
+            font-size: 1.6em;
+            font-weight: 600;
+            color: #667eea;
+            margin-bottom: 40px;
+        }
+
+        .button-container {
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+            align-items: center;
+            min-height: 150px;
+            position: relative;
+        }
+
+        button {
+            font-family: 'Quicksand', sans-serif;
+            font-size: 1.3em;
+            font-weight: 600;
+            padding: 20px 50px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .yes-btn {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+        }
+
+        .yes-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 12px 30px rgba(245, 87, 108, 0.4);
+        }
+
+        .no-btn {
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            color: #764ba2;
+            position: fixed;
+            transition: all 0.15s ease-out;
+        }
+
+        .celebration {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(118, 75, 162, 0.95);
+            z-index: 100;
+            align-items: center;
+            justify-content: center;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        .celebration-content {
+            text-align: center;
+            color: white;
+        }
+
+        .celebration-content h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 4em;
+            margin-bottom: 20px;
+            animation: bounceIn 1s ease-out;
+        }
+
+        .celebration-content p {
+            font-size: 1.8em;
+            animation: bounceIn 1.3s ease-out;
+        }
+
+        @keyframes bounceIn {
+            0% {
+                transform: scale(0);
+                opacity: 0;
+            }
+            50% {
+                transform: scale(1.1);
+            }
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: #f5576c;
+            animation: confetti-fall 3s linear infinite;
+        }
+
+        @keyframes confetti-fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="hearts" id="hearts"></div>
+    
+    <div class="container">
+        <h1>I Love You ❤️</h1>
+        <p class="message">
+            You mean the world to me, and I wanted to ask you something important...
+        </p>
+        <p class="question">Do you love me?</p>
+        
+        <div class="button-container">
+            <button class="yes-btn" onclick="handleYes()">Yes! 💕</button>
+            <button class="no-btn" id="noBtn" onmouseover="runAway(event)">No</button>
+        </div>
+    </div>
+
+    <div class="celebration" id="celebration">
+        <div class="celebration-content">
+            <h2>I knew it! 💖</h2>
+            <p>I love you too, so much! ❤️</p>
+        </div>
+    </div>
+
+    <script>
+        // Create floating hearts
+        const heartsContainer = document.getElementById('hearts');
+        for (let i = 0; i < 15; i++) {
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            heart.textContent = '❤️';
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.animationDelay = Math.random() * 6 + 's';
+            heart.style.fontSize = (Math.random() * 20 + 15) + 'px';
+            heartsContainer.appendChild(heart);
+        }
+
+        const noBtn = document.getElementById('noBtn');
+        let noBtnAttempts = 0;
+
+        // Track mouse position globally to make button flee earlier
+        document.addEventListener('mousemove', (e) => {
+            handlePointerMove(e.clientX, e.clientY);
+        });
+
+        // Track touch position for mobile
+        document.addEventListener('touchmove', (e) => {
+            if (e.touches.length > 0) {
+                handlePointerMove(e.touches[0].clientX, e.touches[0].clientY);
+            }
+        }, { passive: true });
+
+        // Also handle touchstart to catch taps
+        document.addEventListener('touchstart', (e) => {
+            if (e.touches.length > 0) {
+                handlePointerMove(e.touches[0].clientX, e.touches[0].clientY);
+            }
+        }, { passive: true });
+
+        function handlePointerMove(pointerX, pointerY) {
+            const button = noBtn;
+            const buttonRect = button.getBoundingClientRect();
+            const buttonCenterX = buttonRect.left + buttonRect.width / 2;
+            const buttonCenterY = buttonRect.top + buttonRect.height / 2;
+            
+            const distance = Math.sqrt(
+                Math.pow(pointerX - buttonCenterX, 2) + 
+                Math.pow(pointerY - buttonCenterY, 2)
+            );
+            
+            // Flee when pointer gets within 200px (or 150px on mobile for easier detection)
+            const fleeRadius = window.innerWidth < 768 ? 150 : 200;
+            if (distance < fleeRadius) {
+                moveButtonAway(pointerX, pointerY);
+            }
+        }
+
+        function moveButtonAway(pointerX, pointerY) {
+            const button = noBtn;
+            const buttonRect = button.getBoundingClientRect();
+            const buttonCenterX = buttonRect.left + buttonRect.width / 2;
+            const buttonCenterY = buttonRect.top + buttonRect.height / 2;
+            
+            // Calculate direction away from pointer
+            const deltaX = buttonCenterX - pointerX;
+            const deltaY = buttonCenterY - pointerY;
+            const distance = Math.sqrt(deltaX * deltaX + deltaY * deltaY);
+            
+            // Normalize and multiply by a large flee distance
+            const fleeDistance = 500;
+            const moveX = (deltaX / distance) * fleeDistance;
+            const moveY = (deltaY / distance) * fleeDistance;
+            
+            // Get new position
+            let newLeft = buttonRect.left + moveX;
+            let newTop = buttonRect.top + moveY;
+            
+            // Keep within window bounds with padding
+            const padding = 50;
+            newLeft = Math.max(padding, Math.min(window.innerWidth - buttonRect.width - padding, newLeft));
+            newTop = Math.max(padding, Math.min(window.innerHeight - buttonRect.height - padding, newTop));
+            
+            button.style.position = 'fixed';
+            button.style.left = newLeft + 'px';
+            button.style.top = newTop + 'px';
+            
+            noBtnAttempts++;
+            
+            // Taunt the user
+            const taunts = [
+                "Not so fast! 😏",
+                "Nice try! 😘",
+                "Catch me if you can! 💨",
+                "Almost! 😆",
+                "You know you love me! 💕"
+            ];
+            
+            if (noBtnAttempts % 5 === 0) {
+                button.textContent = taunts[Math.floor(Math.random() * taunts.length)];
+                setTimeout(() => {
+                    button.textContent = "No";
+                }, 1000);
+            }
+        }
+
+        function runAway(event) {
+            // This is just a backup - the pointer handlers do the work
+            event.preventDefault();
+        }
+
+        function handleYes() {
+            const celebration = document.getElementById('celebration');
+            celebration.style.display = 'flex';
+            
+            // Create confetti
+            for (let i = 0; i < 100; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'confetti';
+                    confetti.style.left = Math.random() * 100 + '%';
+                    confetti.style.top = -10 + 'px';
+                    confetti.style.background = ['#f5576c', '#f093fb', '#a8edea', '#fed6e3'][Math.floor(Math.random() * 4)];
+                    confetti.style.animationDelay = Math.random() * 2 + 's';
+                    celebration.appendChild(confetti);
+                    
+                    setTimeout(() => confetti.remove(), 3000);
+                }, i * 30);
+            }
+        }
+    </script>
+</body>
+</html>
